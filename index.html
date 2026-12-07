@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraftEvents - Gerenciador de Eventos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiny5&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <img id="bloco" src="/img/bloco.png" alt="" srcset="" width="70px">
+            <div id="logo">
+                <h1 id="nome-site">CRAFTEVENTS</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#painel">INDICADORES</a></li>
+                    <li><a href="#cadastro">CADASTRAR</a></li>
+                    <li><a href="#eventos">EVENTOS</a></li>
+                    <li><a href="#rodape">EQUIPE</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Painel de Indicadores -->
+        <section id="painel" class="secao">
+            <h2>PAINEL DE INDICADORES</h2>
+            <div class="indicadores-grid">
+                <div class="indicador-card">
+                    <span class="indicador-titulo">TOTAL DE EVENTOS</span>
+                    <span id="total-eventos" class="indicador-valor">0</span>
+                </div>
+                <div class="indicador-card realizado">
+                    <span class="indicador-titulo">REALIZADOS</span>
+                    <span id="eventos-realizados" class="indicador-valor">0</span>
+                </div>
+                <div class="indicador-card pendente">
+                    <span class="indicador-titulo">PENDENTES</span>
+                    <span id="eventos-pendentes" class="indicador-valor">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulário de Cadastro -->
+        <section id="cadastro" class="secao">
+            <h2>CADASTRAR NOVO EVENTO</h2>
+            <form id="form-evento" novalidate>
+                <div class="campo">
+                    <label for="nome-evento">NOME DO EVENTO:</label>
+                    <input type="text" id="nome-evento" placeholder="Ex: Workshop de JavaScript">
+                </div>
+
+                <div class="campo-duplo">
+                    <div class="campo">
+                        <label for="categoria-evento">CATEGORIA:</label>
+                        <select id="categoria-evento">
+                            <option value="">Selecione uma categoria...</option>
+                            <option value="Curso">Curso</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Palestra">Palestra</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="data-evento">DATA DO EVENTO:</label>
+                        <input type="date" id="data-evento">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="descricao-evento">DESCRIÇÃO:</label>
+                    <textarea id="descricao-evento" rows="3" placeholder="Descreva os detalhes do evento..."></textarea>
+                </div>
+
+                <p id="mensagem-erro" class="erro-oculto"></p>
+
+                <button type="submit" class="btn-primario">CADASTRAR EVENTO</button>
+            </form>
+        </section>
+
+        <!-- Filtros e Lista de Eventos -->
+        <section id="eventos" class="secao">
+            <div class="cabecalho-lista">
+                <h2>EVENTOS CADASTRADOS</h2>
+                
+                <div class="filtros-container">
+                    <div class="filtro-grupo">
+                        <label for="filtro-categoria">CATEGORIA:</label>
+                        <select id="filtro-categoria">
+                            <option value="Todas">Todas</option>
+                            <option value="Curso">Curso</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Palestra">Palestra</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <label for="filtro-situacao">SITUAÇÃO:</label>
+                        <select id="filtro-situacao">
+                            <option value="Todos">Todos</option>
+                            <option value="Pendente">Pendentes</option>
+                            <option value="Realizado">Realizados</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Os cards serão gerados aqui pelo JavaScript -->
+            <div id="lista-eventos" class="cards-grid"></div>
+        </section>
+    </main>
+
+    <footer id="rodape">
+        <p><strong>DISCIPLINA:</strong> Desenvolvimento Web - Avaliação 2</p>
+        <p><strong>INTEGRANTES:</strong> Enaldo, Giovanne, Ivan, Matheus e Thiago</p>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
